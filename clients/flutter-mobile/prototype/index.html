@@ -293,6 +293,17 @@ body{font-family:'Inter',system-ui,sans-serif;background:#050505;min-height:100v
   <button class="rb" id="rb-trainer" onclick="setRole('trainer')">Antrenör</button>
   <button class="rb" id="rb-member" onclick="setRole('member')">Üye</button>
 </div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;">
+  <span style="font-size:12px;color:#666;letter-spacing:0.5px;">TEMA</span>
+  <div style="display:flex;align-items:center;background:#1a1a1a;border:1px solid #333;border-radius:30px;padding:3px;gap:2px;" id="global-theme-bar">
+    <button id="gtb-dark" onclick="setGlobalTheme('dark')" style="display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:24px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:#fff;color:#0A0A0A;transition:all .2s;">
+      <i class="ti ti-moon" style="font-size:13px;"></i> Karanlık
+    </button>
+    <button id="gtb-light" onclick="setGlobalTheme('light')" style="display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:24px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:transparent;color:#666;transition:all .2s;">
+      <i class="ti ti-sun" style="font-size:13px;"></i> Aydınlık
+    </button>
+  </div>
+</div>
 
 <div class="wrap">
   <div class="col">
@@ -359,20 +370,24 @@ const LESSONS=[
 ];
 
 const MEMBERS=[
-  {n:'Mehmet Çelik',p:'Yıllık',s:'Aktif',i:'MC',streak:5,last:'bugün 08:15',goal:'Kas kazanımı',sessions:23,diet:'Yüksek Protein',notes:'Bel ağrısı var, deadlift dikkatli yapılsın.',attend:[1,1,0,1,1,1,0,1,1,1,1,0,1,1]},
-  {n:'Seda Yıldız',p:'Aylık',s:'Aktif',i:'SY',streak:3,last:'bugün 09:30',goal:'Kilo verme',sessions:11,diet:'Düşük Karbonhidrat',notes:'',attend:[0,1,1,0,1,1,0,0,1,1,0,1,1,1]},
-  {n:'Kerem Arslan',p:'3 Aylık',s:'Aktif',i:'KA',streak:7,last:'dün 18:00',goal:'Güç & Dayanıklılık',sessions:31,diet:'Atanmadı',notes:'Sabah seanslarını tercih ediyor.',attend:[1,1,1,1,1,1,1,1,1,0,1,1,1,1]},
-  {n:'Fatma Öz',p:'Yıllık',s:'Doldu',i:'FÖ',streak:0,last:'2 hafta önce',goal:'Form koruma',sessions:8,diet:'Atanmadı',notes:'Üyelik yenileme için iletişime geçilmeli.',attend:[1,0,0,1,0,0,0,0,0,0,0,0,0,0]},
-  {n:'Ali Vural',p:'Aylık',s:'Aktif',i:'AV',streak:2,last:'bugün 07:45',goal:'Kilo verme',sessions:17,diet:'Yüksek Protein',notes:'',attend:[0,1,0,1,1,0,1,0,1,1,0,1,0,1]},
-  {n:'Elif Şahin',p:'3 Aylık',s:'Aktif',i:'EŞ',streak:4,last:'dün 20:00',goal:'Esneklik & Tonus',sessions:19,diet:'Dengeli',notes:'Akşam seanslarını tercih ediyor.',attend:[1,1,0,1,1,0,1,1,1,0,1,1,0,1]},
-  {n:'Berk Yılmaz',p:'Yıllık',s:'Aktif',i:'BY',streak:1,last:'bugün 10:00',goal:'Kas kazanımı',sessions:6,diet:'Atanmadı',notes:'Yeni üye, temel hareketler öğretilecek.',attend:[0,0,1,0,1,1,0,0,0,1,0,0,1,1]},
+  {n:'Mehmet Çelik',p:'Yıllık',s:'Aktif',i:'MC',photo:'https://i.pravatar.cc/52?img=12',streak:5,last:'bugün 08:15',goal:'Kas kazanımı',sessions:23,diet:'Yüksek Protein',notes:'Bel ağrısı var, deadlift dikkatli yapılsın.',attend:[1,1,0,1,1,1,0,1,1,1,1,0,1,1]},
+  {n:'Seda Yıldız',p:'Aylık',s:'Aktif',i:'SY',photo:'https://i.pravatar.cc/52?img=23',streak:3,last:'bugün 09:30',goal:'Kilo verme',sessions:11,diet:'Düşük Karbonhidrat',notes:'',attend:[0,1,1,0,1,1,0,0,1,1,0,1,1,1]},
+  {n:'Kerem Arslan',p:'3 Aylık',s:'Aktif',i:'KA',photo:'https://i.pravatar.cc/52?img=53',streak:7,last:'dün 18:00',goal:'Güç & Dayanıklılık',sessions:31,diet:'Atanmadı',notes:'Sabah seanslarını tercih ediyor.',attend:[1,1,1,1,1,1,1,1,1,0,1,1,1,1]},
+  {n:'Fatma Öz',p:'Yıllık',s:'Doldu',i:'FÖ',photo:'https://i.pravatar.cc/52?img=32',streak:0,last:'2 hafta önce',goal:'Form koruma',sessions:8,diet:'Atanmadı',notes:'Üyelik yenileme için iletişime geçilmeli.',attend:[1,0,0,1,0,0,0,0,0,0,0,0,0,0]},
+  {n:'Ali Vural',p:'Aylık',s:'Aktif',i:'AV',photo:'https://i.pravatar.cc/52?img=60',streak:2,last:'bugün 07:45',goal:'Kilo verme',sessions:17,diet:'Yüksek Protein',notes:'',attend:[0,1,0,1,1,0,1,0,1,1,0,1,0,1]},
+  {n:'Elif Şahin',p:'3 Aylık',s:'Aktif',i:'EŞ',photo:'https://i.pravatar.cc/52?img=25',streak:4,last:'dün 20:00',goal:'Esneklik & Tonus',sessions:19,diet:'Dengeli',notes:'Akşam seanslarını tercih ediyor.',attend:[1,1,0,1,1,0,1,1,1,0,1,1,0,1]},
+  {n:'Berk Yılmaz',p:'Yıllık',s:'Aktif',i:'BY',photo:'https://i.pravatar.cc/52?img=67',streak:1,last:'bugün 10:00',goal:'Kas kazanımı',sessions:6,diet:'Atanmadı',notes:'Yeni üye, temel hareketler öğretilecek.',attend:[0,0,1,0,1,1,0,0,0,1,0,0,1,1]},
 ];
 
 const TRAINERS=[
-  {n:'Ahmet Yılmaz',sp:'Fitness & CrossFit',lessons:3,members:22,i:'AY',active:true},
-  {n:'Zeynep Kaya',sp:'Yoga & Meditasyon',lessons:2,members:14,i:'ZK',active:true},
-  {n:'Murat Demir',sp:'Kickboks & Dövüş',lessons:2,members:18,i:'MD',active:true},
-  {n:'Selin Arslan',sp:'Pilates & Esneklik',lessons:2,members:11,i:'SA',active:false},
+  {n:'Ahmet Yılmaz',sp:'Fitness & CrossFit',lessons:3,members:22,i:'AY',active:true,
+   photo:'https://i.pravatar.cc/52?img=11'},
+  {n:'Zeynep Kaya',sp:'Yoga & Meditasyon',lessons:2,members:14,i:'ZK',active:true,
+   photo:'https://i.pravatar.cc/52?img=47'},
+  {n:'Murat Demir',sp:'Kickboks & Dövüş',lessons:2,members:18,i:'MD',active:true,
+   photo:'https://i.pravatar.cc/52?img=15'},
+  {n:'Selin Arslan',sp:'Pilates & Esneklik',lessons:2,members:11,i:'SA',active:false,
+   photo:'https://i.pravatar.cc/52?img=44'},
 ];
 
 let CUR_ROLE='admin';
@@ -541,7 +556,7 @@ function build(rootId, isIOS){
     <div class="sc">
       <div class="card" style="margin:0 18px 18px;" id="${P}-admin-mem-list">
         ${MEMBERS.map((m,mi)=>`<div class="mr" data-name="${m.n.toLowerCase()}" data-status="${m.s}" onclick="W['${P}_openMember'](${mi})">
-          <div class="mav">${m.i}</div>
+          ${m.photo?`<img src="${m.photo}" class="mav" style="object-fit:cover;">`:`<div class="mav">${m.i}</div>`}
           <div style="flex:1;"><div class="mn">${m.n}</div><div class="ms">${m.p} • Son: ${m.last}</div></div>
           <span class="badge ${m.s==='Aktif'?'ok':'err'}">${m.s}</span>
         </div>`).join('')}
@@ -555,12 +570,12 @@ function build(rootId, isIOS){
     ${statusBar()}
     <div class="dh">
       <button class="back" onclick="W['${P}_goto']('dash')"><i class="ti ti-arrow-left" style="font-size:15px;"></i> Geri</button>
-      <div style="margin-top:4px;"><div class="tb-t">Antrenörler</div><div class="tb-s">4 antrenör</div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;"><div><div class="tb-t">Antrenörler</div><div class="tb-s">4 antrenör</div></div><button onclick="W['${P}_openAddTrainer']()" style="display:flex;align-items:center;gap:5px;padding:7px 12px;background:var(--s3);color:var(--w);border:1.5px solid var(--b2);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;"><i class='ti ti-plus' style='font-size:13px;'></i> Ekle</button></div>
     </div>
     <div class="sc p">
       ${TRAINERS.map((t,ti)=>`<div class="card" style="margin-bottom:9px;cursor:pointer;" onclick="W['${P}_openTrainer'](${ti})">
         <div class="cp" style="display:flex;align-items:center;gap:12px;">
-          <div style="width:42px;height:42px;border-radius:50%;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g1);">${t.i}</div>
+          ${t.photo?`<img src="${t.photo}" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;">`:`<div style="width:42px;height:42px;border-radius:50%;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g1);flex-shrink:0;">${t.i}</div>`}
           <div style="flex:1;">
             <div style="font-size:14px;font-weight:600;color:var(--w);">${t.n}</div>
             <div style="font-size:11px;color:var(--g2);margin-top:2px;">${t.sp}</div>
@@ -577,6 +592,36 @@ function build(rootId, isIOS){
       </div>`).join('')}
     </div>
     <div id="${P}-trainers-nav"></div>
+    <!-- ADD TRAINER SHEET -->
+    <div id="${P}-add-trainer-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:50;" onclick="W['${P}_closeAddTrainer']()"></div>
+    <div id="${P}-add-trainer-sheet" style="position:absolute;bottom:0;left:0;right:0;background:var(--s2);border-radius:22px 22px 0 0;padding:20px 18px 32px;z-index:51;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);">
+      <div style="width:36px;height:4px;background:var(--b2);border-radius:2px;margin:0 auto 18px;"></div>
+      <div style="font-size:16px;font-weight:700;color:var(--w);margin-bottom:18px;">Yeni Antrenör Ekle</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <div style="font-size:11px;color:var(--g3);margin-bottom:6px;letter-spacing:.5px;">AD SOYAD</div>
+          <input id="${P}-at-name" type="text" placeholder="Örn: Ahmet Yılmaz" style="width:100%;background:var(--s3);border:1px solid var(--b2);border-radius:10px;padding:11px 13px;color:var(--w);font-size:14px;outline:none;box-sizing:border-box;">
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--g3);margin-bottom:6px;letter-spacing:.5px;">UZMANLIK ALANI</div>
+          <input id="${P}-at-sp" type="text" placeholder="Örn: Fitness & CrossFit" style="width:100%;background:var(--s3);border:1px solid var(--b2);border-radius:10px;padding:11px 13px;color:var(--w);font-size:14px;outline:none;box-sizing:border-box;">
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--g3);margin-bottom:6px;letter-spacing:.5px;">GÜNLÜK DERS SAYISI</div>
+          <div style="display:flex;gap:8px;">
+            ${[1,2,3,4].map(n=>`<div class="at-lesson-opt" data-n="${n}" onclick="W['${P}_selLesson'](${n})" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--b2);text-align:center;cursor:pointer;font-size:14px;font-weight:600;color:var(--g2);transition:all .18s;">${n}</div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--g3);margin-bottom:8px;letter-spacing:.5px;">DURUM</div>
+          <div style="display:flex;gap:8px;">
+            <div id="${P}-at-aktif" onclick="W['${P}_selStatus']('aktif')" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--accent,#22c55e);background:var(--accent,#22c55e);text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#fff;transition:all .18s;">Aktif</div>
+            <div id="${P}-at-izinli" onclick="W['${P}_selStatus']('izinli')" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--b2);background:transparent;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--g2);transition:all .18s;">İzinli</div>
+          </div>
+        </div>
+      </div>
+      <button onclick="W['${P}_confirmAddTrainer']()" style="width:100%;margin-top:20px;padding:14px;background:var(--g1);color:var(--bg);border:none;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;">Antrenör Ekle</button>
+    </div>
   </div>`;
 
   // TRAINER DETAIL (admin)
@@ -732,7 +777,7 @@ function build(rootId, isIOS){
     <div class="sc">
       <div class="card" style="margin:0 18px 18px;">
         ${MEMBERS.map((m,mi)=>`<div class="mr" onclick="W['${P}_openMember'](${mi})">
-          <div class="mav">${m.i}</div>
+          ${m.photo?`<img src="${m.photo}" class="mav" style="object-fit:cover;">`:`<div class="mav">${m.i}</div>`}
           <div style="flex:1;"><div class="mn">${m.n}</div><div class="ms">Son: ${m.last}</div></div>
           <div style="text-align:right;">
             ${m.streak>0?`<div style="font-size:11px;font-weight:600;color:var(--g1);"><i class="ti ti-flame" style="font-size:11px;"></i> ${m.streak} gün</div>`:''}
@@ -907,7 +952,7 @@ function build(rootId, isIOS){
         const m=MEMBERS[t.mi];
         return`<div onclick="W['${P}_openChat'](${t.mi})" style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--b1);cursor:pointer;transition:background .15s;" onmouseover="this.style.background='var(--s2)'" onmouseout="this.style.background='transparent'">
           <div style="position:relative;">
-            <div class="mav" style="width:44px;height:44px;font-size:14px;">${m.i}</div>
+            ${m.photo?`<img src="${m.photo}" class="mav" style="width:44px;height:44px;object-fit:cover;">`:`<div class="mav" style="width:44px;height:44px;font-size:14px;">${m.i}</div>`}
             ${t.unread?`<div style="position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:var(--w);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--black);">${t.unread}</div>`:''}
           </div>
           <div style="flex:1;min-width:0;">
@@ -972,7 +1017,7 @@ function build(rootId, isIOS){
       <div style="font-size:10px;color:var(--g3);margin-top:10px;">veya QR kodu tarat</div>
       <div class="sl" style="align-self:stretch;">SON YOKLAMALAR</div>
       <div class="card" style="width:100%;">
-        ${MEMBERS.slice(0,3).map(m=>`<div class="mr"><div class="mav">${m.i}</div><div style="flex:1;"><div class="mn">${m.n}</div><div class="ms">${m.last}</div></div><span class="badge ok">Girdi</span></div>`).join('')}
+        ${MEMBERS.slice(0,3).map(m=>`<div class="mr">${m.photo?`<img src="${m.photo}" class="mav" style="object-fit:cover;">`:`<div class="mav">${m.i}</div>`}<div style="flex:1;"><div class="mn">${m.n}</div><div class="ms">${m.last}</div></div><span class="badge ok">Girdi</span></div>`).join('')}
       </div>
     </div></div>
     <div id="${P}-checkin-nav"></div>
@@ -1474,7 +1519,7 @@ function build(rootId, isIOS){
       </div>
       <div style="max-height:280px;overflow-y:auto;" id="${P}-assign-member-list">
         ${MEMBERS.map((m,mi)=>`<div data-mi="${mi}" data-name="${m.n.toLowerCase()}" onclick="W['${P}_confirmAssign'](${mi})" style="display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;border-bottom:1px solid var(--b1);transition:background .15s;" onmouseover="this.style.background='var(--s3)'" onmouseout="this.style.background='transparent'">
-          <div class="mav" style="width:36px;height:36px;font-size:12px;">${m.i}</div>
+          ${m.photo?`<img src="${m.photo}" class="mav" style="width:36px;height:36px;object-fit:cover;">`:`<div class="mav" style="width:36px;height:36px;font-size:12px;">${m.i}</div>`}
           <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--w);">${m.n}</div><div style="font-size:11px;color:var(--g2);">${m.diet!=='Atanmadı'?'Mevcut: '+m.diet:'Plan yok'}</div></div>
           <span class="badge ${m.s==='Aktif'?'ok':'err'}">${m.s}</span>
         </div>`).join('')}
@@ -2036,9 +2081,83 @@ function build(rootId, isIOS){
     NOTIFS.forEach((_,i)=>W[`${P}_readNotif`](i));
   };
 
+  let _atLessons=2, _atStatus='aktif';
+
+  W[`${P}_openAddTrainer`]=function(){
+    _atLessons=2; _atStatus='aktif';
+    document.getElementById(`${P}-at-name`).value='';
+    document.getElementById(`${P}-at-sp`).value='';
+    W[`${P}_selLesson`](2);
+    W[`${P}_selStatus`]('aktif');
+    document.getElementById(`${P}-add-trainer-overlay`).style.display='block';
+    requestAnimationFrame(()=>document.getElementById(`${P}-add-trainer-sheet`).style.transform='translateY(0)');
+  };
+  W[`${P}_closeAddTrainer`]=function(){
+    document.getElementById(`${P}-add-trainer-sheet`).style.transform='translateY(100%)';
+    setTimeout(()=>document.getElementById(`${P}-add-trainer-overlay`).style.display='none',300);
+  };
+  W[`${P}_selLesson`]=function(n){
+    _atLessons=n;
+    document.querySelectorAll(`#${P}-add-trainer-sheet .at-lesson-opt`).forEach(el=>{
+      const sel=parseInt(el.dataset.n)===n;
+      el.style.borderColor=sel?'var(--g1)':'var(--b2)';
+      el.style.background=sel?'var(--g1)':'transparent';
+      el.style.color=sel?'var(--bg)':'var(--g2)';
+    });
+  };
+  W[`${P}_selStatus`]=function(s){
+    _atStatus=s;
+    const aktif=document.getElementById(`${P}-at-aktif`);
+    const izinli=document.getElementById(`${P}-at-izinli`);
+    aktif.style.borderColor=s==='aktif'?'#22c55e':'var(--b2)';
+    aktif.style.background=s==='aktif'?'#22c55e':'transparent';
+    aktif.style.color=s==='aktif'?'#fff':'var(--g2)';
+    izinli.style.borderColor=s==='izinli'?'var(--g1)':'var(--b2)';
+    izinli.style.background=s==='izinli'?'var(--g1)':'transparent';
+    izinli.style.color=s==='izinli'?'var(--bg)':'var(--g2)';
+  };
+  W[`${P}_confirmAddTrainer`]=function(){
+    const name=document.getElementById(`${P}-at-name`).value.trim();
+    const sp=document.getElementById(`${P}-at-sp`).value.trim();
+    if(!name||!sp){W[`${P}_toast`]('Ad ve uzmanlık alanı zorunludur');return;}
+    const initials=name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    const newT={n:name,sp:sp,lessons:_atLessons,members:0,i:initials,active:_atStatus==='aktif'};
+    TRAINERS.push(newT);
+    const list=document.querySelector(`#${P}-trainers .sc.p`);
+    const card=document.createElement('div');
+    card.className='card';
+    card.style.cssText='margin-bottom:9px;cursor:pointer;';
+    const ti=TRAINERS.length-1;
+    card.onclick=()=>W[`${P}_openTrainer`](ti);
+    card.innerHTML=`<div class="cp" style="display:flex;align-items:center;gap:12px;">
+      <div style="width:42px;height:42px;border-radius:50%;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g1);">${initials}</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--w);">${name}</div>
+        <div style="font-size:11px;color:var(--g2);margin-top:2px;">${sp}</div>
+        <div style="display:flex;gap:12px;margin-top:7px;">
+          <span style="font-size:11px;color:var(--g2);"><b style="color:var(--w);">${_atLessons}</b> ders/gün</span>
+          <span style="font-size:11px;color:var(--g2);"><b style="color:var(--w);">0</b> üye</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span class="badge ${_atStatus==='aktif'?'ok':'muted'}">${_atStatus==='aktif'?'Aktif':'İzinli'}</span>
+        <i class="ti ti-chevron-right" style="font-size:15px;color:var(--g3);"></i>
+      </div>
+    </div>`;
+    list.insertBefore(card, list.lastElementChild);
+    W[`${P}_closeAddTrainer`]();
+    setTimeout(()=>W[`${P}_toast`](`${name} eklendi`),320);
+  };
+
   W[`${P}_openTrainer`]=function(idx){
     const t=TRAINERS[idx];
-    document.getElementById(`${P}-td-av`).textContent=t.i;
+    const avEl=document.getElementById(`${P}-td-av`);
+    if(t.photo){
+      avEl.innerHTML=`<img src="${t.photo.replace('52','52')}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">`;
+      avEl.style.background='none';
+    } else {
+      avEl.innerHTML=''; avEl.textContent=t.i; avEl.style.background='';
+    }
     document.getElementById(`${P}-td-name`).textContent=t.n;
     document.getElementById(`${P}-td-sp`).textContent=t.sp;
     document.getElementById(`${P}-td-badge`).innerHTML=`<span class="badge ${t.active?'ok':'muted'}">${t.active?'Aktif':'İzinli'}</span>`;
@@ -2047,7 +2166,7 @@ function build(rootId, isIOS){
     const trainerMembers=MEMBERS.slice(0,t.members>MEMBERS.length?MEMBERS.length:Math.min(t.members,MEMBERS.length));
     document.getElementById(`${P}-td-member-list`).innerHTML=trainerMembers.map((m,mi)=>`
       <div class="mr" onclick="W['${P}_openMember'](${mi})">
-        <div class="mav">${m.i}</div>
+        ${m.photo?`<img src="${m.photo}" class="mav" style="object-fit:cover;">`:`<div class="mav">${m.i}</div>`}
         <div style="flex:1;"><div class="mn">${m.n}</div><div class="ms">${m.p} • ${m.last}</div></div>
         <span class="badge ${m.s==='Aktif'?'ok':'err'}">${m.s}</span>
       </div>`).join('');
@@ -2060,7 +2179,9 @@ function build(rootId, isIOS){
 
   W[`${P}_openMember`]=function(idx){
     const m=MEMBERS[idx];
-    document.getElementById(`${P}-md-av`).textContent=m.i;
+    const mdAv=document.getElementById(`${P}-md-av`);
+    if(m.photo){mdAv.innerHTML=`<img src="${m.photo.replace('52','52')}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;">`;mdAv.style.background='none';}
+    else{mdAv.innerHTML='';mdAv.textContent=m.i;mdAv.style.background='';}
     document.getElementById(`${P}-md-name`).textContent=m.n;
     document.getElementById(`${P}-md-pkg`).textContent=m.p+' Paket • Son: '+m.last;
     document.getElementById(`${P}-md-badge`).innerHTML=`<span class="badge ${m.s==='Aktif'?'ok':'err'}">${m.s}</span>`;
@@ -2343,6 +2464,15 @@ function setRole(r){
   // sync login panel
   ['I','A'].forEach(P=>{
     W[`${P}_selrole`]&&W[`${P}_selrole`](r);
+  });
+}
+
+function setGlobalTheme(theme){
+  const isDark = theme === 'dark';
+  document.getElementById('gtb-dark').style.cssText += `;background:${isDark?'#fff':'transparent'};color:${isDark?'#0A0A0A':'#666'};`;
+  document.getElementById('gtb-light').style.cssText += `;background:${isDark?'transparent':'#fff'};color:${isDark?'#666':'#0A0A0A'};`;
+  ['I','A'].forEach(P=>{
+    W[`${P}_toggleTheme`]&&W[`${P}_toggleTheme`](!isDark);
   });
 }
 
